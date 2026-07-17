@@ -1,8 +1,6 @@
 package com.rambabu.ai.mcpserver.config;
 
-import com.rambabu.ai.mcpserver.tools.ApplicationTool;
-import com.rambabu.ai.mcpserver.tools.DatabaseTool;
-import com.rambabu.ai.mcpserver.tools.EnvironmentTool;
+import com.rambabu.ai.mcpserver.tools.*;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.tool.method.MethodToolCallbackProvider;
 import org.springframework.context.annotation.Bean;
@@ -14,13 +12,17 @@ public class McpServerConfiguration {
     @Bean
     ToolCallbackProvider toolCallbackProvider(
             ApplicationTool applicationTool,
-            DatabaseTool databaseTool, EnvironmentTool environmentTool) {
+            DatabaseTool databaseTool, EnvironmentTool environmentTool,
+            SystemTool systemTool,
+            GitTool gitTool) {
 
         return MethodToolCallbackProvider.builder()
                 .toolObjects(
                         applicationTool,
                         databaseTool,
-                        environmentTool)
+                        environmentTool,
+                        systemTool,
+                        gitTool)
                 .build();
     }
 
